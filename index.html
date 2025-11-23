@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botánica Agronómica - La Canal de Navarrés</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            --color-primary: #2c4a2f;
+            --color-primary-hover: #4a7c4e;
+            --color-primary-light: #7cb377;
+            --color-secondary: #5d4e37;
+            --color-secondary-hover: #8b7355;
+            --color-secondary-light: #c19a6b;
+            --color-accent: #a67c52;
+            --color-bg: #f5f1e8;
+            --color-surface: #ffffff;
+            --color-text: #2c2c2c;
+            --color-text-secondary: #5d5d5d;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: white;
+            padding: var(--space-xl) var(--space-md);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .header-logos img {
+            height: 60px;
+            width: auto;
+            background: white;
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            margin-top: var(--space-sm);
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--color-surface);
+            padding: var(--space-md);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            list-style: none;
+        }
+
+        .nav-list button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-list button:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-list button.active {
+            background-color: var(--color-secondary);
+        }
+
+        /* Module Cards */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .module-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-left-color: var(--color-accent);
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .module-card h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+            font-size: 1.5rem;
+        }
+
+        .module-card p {
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-hover) 100%);
+            color: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .content-box {
+            background: var(--color-surface);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .content-box h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--color-primary-light);
+            padding-bottom: var(--space-sm);
+        }
+
+        .content-box h4 {
+            color: var(--color-secondary);
+            margin-top: var(--space-md);
+            margin-bottom: var(--space-sm);
+            font-size: 1.2rem;
+        }
+
+        .content-box p {
+            margin-bottom: var(--space-md);
+            line-height: 1.8;
+        }
+
+        .content-box ul, .content-box ol {
+            margin-left: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+
+        .content-box li {
+            margin-bottom: var(--space-sm);
+            line-height: 1.6;
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--space-md);
+            border-radius: var(--radius-sm);
+            margin: var(--space-md) 0;
+        }
+
+        .highlight-box.info {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left-color: var(--color-accent);
+        }
+
+        .highlight-box strong {
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-md) 0;
+            background: var(--color-surface);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-table th {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--space-md);
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: var(--space-md);
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Calculadora */
+        .calculator-box {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            margin: var(--space-lg) 0;
+            border: 2px solid var(--color-primary);
+        }
+
+        .calculator-input {
+            margin-bottom: var(--space-md);
+        }
+
+        .calculator-input label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .calculator-input input {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            border: 2px solid var(--color-primary-light);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+        }
+
+        .calculator-input input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .calculate-btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-sm);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .calculate-btn:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-box {
+            display: none;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-lg);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .result-box.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box h4 {
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .result-box p {
+            font-size: 1.1rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Species Cards */
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .species-card {
+            background: var(--color-surface);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        .species-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .species-card h4 {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .species-card .latin-name {
+            font-style: italic;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .species-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--space-xl) var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        footer p {
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .header-logos img {
+                height: 45px;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-list {
+                flex-direction: column;
+            }
+
+            .nav-list button {
+                width: 100%;
+            }
+
+            .data-table {
+                font-size: 0.9rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: var(--space-sm);
+            }
+        }
+
+        /* Back Button */
+        .back-btn {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: var(--space-lg);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--color-secondary-hover);
+            transform: translateX(-4px);
+        }
+
+        /* Series Diagram */
+        .series-diagram {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin: var(--space-lg) 0;
+            border: 2px solid var(--color-primary-light);
+        }
+
+        .series-stage {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: var(--space-md);
+            margin: var(--space-sm) 0;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--color-primary);
+            position: relative;
+        }
+
+        .series-stage::after {
+            content: '↓';
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            position: absolute;
+            left: 50%;
+            bottom: -20px;
+            transform: translateX(-50%);
+        }
+
+        .series-stage:last-child::after {
+            content: '';
+        }
+
+        .series-stage h5 {
+            color: var(--color-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .series-stage p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logos">
+            <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/4330ef05-e7ae-46d2-9f1e-8dccd023ed60" alt="GVA">
+            <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/e1f1e82a-fc9d-4c28-a377-e63979f1f383" alt="IES La Canal">
+            <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/73f8eabb-386a-49e1-83b4-2598c908ab65" alt="Ciclos Forestales">
+        </div>
+        <h1>🌲 Botánica Agronómica 🌿</h1>
+        <p>Distribución Geográfica de las Especies Vegetales</p>
+        <p class="subtitle">IES La Canal de Navarrés - Gestión Forestal y del Medio Natural</p>
+        <p class="subtitle"><strong>Profesor: Pablo Aparicio Gayá</strong></p>
+    </header>
+
+    <nav>
+        <ul class="nav-list">
+            <li><button onclick="showHome()">🏠 Inicio</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- HOME -->
+        <div id="home-section" class="content-section active">
+            <div class="section-header">
+                <h2>UD4: Distribución geográfica de las especies vegetales</h2>
+                <p>Explora la fascinante distribución de la vegetación en La Canal de Navarrés y su entorno</p>
+            </div>
+
+            <div class="content-box">
+                <h3>👋 Introducción</h3>
+                <p>En este curso vamos a explorar cómo la vegetación se distribuye en nuestro territorio, prestando especial atención a <strong>La Canal de Navarrés</strong>.</p>
+                <p>¿Os habéis preguntado alguna vez por qué en nuestra comarca abundan los pinos carrascos y no los robles? ¿Por qué en las umbrías del Caroig encontramos carrascas mientras que en las solanas dominan los pinos? ¿Cómo podemos predecir qué especies plantar en una repoblación forestal?</p>
+                <p>Todas estas preguntas tienen respuesta en la <strong>biogeografía vegetal</strong>, la ciencia que estudia la distribución de las plantas. Y eso es precisamente lo que vamos a aprender.</p>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card" onclick="showModule('biogeografia')">
+                    <div class="module-icon">🌍</div>
+                    <h3>1. Biogeografía Vegetal</h3>
+                    <p>Conceptos fundamentales sobre la distribución de las plantas en el espacio y las regiones biogeográficas de España.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('factores')">
+                    <div class="module-icon">🏔️</div>
+                    <h3>2. Factores Determinantes</h3>
+                    <p>Clima, relieve y suelo como factores que determinan qué plantas pueden vivir en cada lugar.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('espana')">
+                    <div class="module-icon">🇪🇸</div>
+                    <h3>3. Vegetación de España</h3>
+                    <p>Los tres grandes ambientes biogeográficos españoles: Eurosiberiano, Mediterráneo y Macaronésico.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('mediterraneo')">
+                    <div class="module-icon">🌞</div>
+                    <h3>4. Ambiente Mediterráneo</h3>
+                    <p>Características del clima mediterráneo, adaptaciones de las plantas y principales formaciones vegetales.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('eurosiberiano')">
+                    <div class="module-icon">🌳</div>
+                    <h3>5. Ambiente Eurosiberiano</h3>
+                    <p>Clima oceánico, hayedos, robledales y las diferencias con el ambiente mediterráneo.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('canal')">
+                    <div class="module-icon">🔍</div>
+                    <h3>6. La Canal en Práctica</h3>
+                    <p>Especies forestales principales de nuestra comarca, identificación y aplicaciones prácticas de gestión.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('series')">
+                    <div class="module-icon">🌲➡️🌿</div>
+                    <h3>7. Series de Vegetación</h3>
+                    <p>Sucesión ecológica, etapas de degradación y regeneración, y series principales de La Canal.</p>
+                </div>
+
+                <div class="module-card" onclick="showModule('pisos')">
+                    <div class="module-icon">📊</div>
+                    <h3>8. Pisos Bioclimáticos</h3>
+                    <p>Clasificación de Rivas Martínez, cálculo de pisos y aplicaciones en gestión forestal.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 1: BIOGEOGRAFÍA -->
+        <div id="biogeografia-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🌍 Módulo 1: Biogeografía Vegetal</h2>
+                <p>Los fundamentos de la distribución de las plantas</p>
+            </div>
+
+            <div class="content-box">
+                <h3>¿Qué es la Biogeografía Vegetal?</h3>
+                <p>Imaginad que sois técnicos forestales recién titulados y os encargan gestionar un monte en Asturias. Lleváis vuestra experiencia de La Canal, donde conocéis bien los pinos carrascos y las carrascas. Pero al llegar allí, os encontráis con hayedos, robledales, abedules... ¡especies completamente diferentes!</p>
+                <p>Esto no es casualidad. La <strong>biogeografía vegetal</strong> es la ciencia que estudia por qué las plantas están donde están. No es simplemente botánica (identificar especies), sino entender <strong>por qué</strong> cada especie ocupa un territorio concreto.</p>
+
+                <div class="highlight-box">
+                    <strong>💡 Para reflexionar:</strong>
+                    <p>¿Por qué en La Canal no crecen hayas? ¿Por qué en Galicia no hay pinos carrascos? La respuesta está en el clima, pero también en la historia evolutiva de las plantas.</p>
+                </div>
+
+                <h4>Reinos Florísticos del Mundo</h4>
+                <p>La Tierra se divide en grandes <strong>reinos florísticos</strong>, territorios con una flora característica. Nosotros estamos en el <strong>Reino Holártico</strong>, que incluye Europa, norte de Asia y Norteamérica. Pero también existen:</p>
+                <ul>
+                    <li><strong>Reino Paleotropical:</strong> África tropical, sur de Asia</li>
+                    <li><strong>Reino Neotropical:</strong> América Central y del Sur</li>
+                    <li><strong>Reino Capense:</strong> Sudáfrica</li>
+                    <li><strong>Reino Australiano:</strong> Australia</li>
+                    <li><strong>Reino Antártico:</strong> Antártida, extremo sur de Sudamérica</li>
+                </ul>
+
+                <h4>Regiones Biogeográficas de España</h4>
+                <p>España es especial porque en nuestro territorio conviven <strong>tres regiones biogeográficas</strong>:</p>
+
+                <div class="species-grid">
+                    <div class="species-card">
+                        <h4>🌧️ Región Eurosiberiana</h4>
+                        <p><strong>Dónde:</strong> Norte de España (Galicia, Asturias, Cantabria, País Vasco, Pirineos)</p>
+                        <p><strong>Clima:</strong> Oceánico, llueve todo el año</p>
+                        <p><strong>Vegetación:</strong> Hayedos, robledales, abedulares</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>🌞 Región Mediterránea</h4>
+                        <p><strong>Dónde:</strong> Resto de la península (¡aquí estamos nosotros!)</p>
+                        <p><strong>Clima:</strong> Veranos secos y calurosos, inviernos suaves</p>
+                        <p><strong>Vegetación:</strong> Encinares, pinares, matorrales mediterráneos</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>🌴 Región Macaronésica</h4>
+                        <p><strong>Dónde:</strong> Islas Canarias</p>
+                        <p><strong>Clima:</strong> Subtropical oceánico</p>
+                        <p><strong>Vegetación:</strong> Laurisilva, pinar canario</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box info">
+                    <strong>🎯 Aplicación práctica en La Canal:</strong>
+                    <p>La Canal de Navarrés pertenece a la <strong>Región Mediterránea</strong>, concretamente al <strong>Sector Valenciano-Catalán</strong>, <strong>Subsector Valenciano</strong>. Esto determina qué especies son nativas de nuestra zona y cuáles no se adaptarán bien si intentamos plantarlas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 2: FACTORES -->
+        <div id="factores-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🏔️ Módulo 2: Factores Determinantes</h2>
+                <p>Clima, relieve y suelo: los tres pilares de la vegetación</p>
+            </div>
+
+            <div class="content-box">
+                <h3>El Triángulo de la Vida Vegetal</h3>
+                <p>Imaginad que queréis plantar un árbol en vuestra casa. ¿Qué necesitáis saber? El clima (¿aguanta el frío/calor?), el terreno (¿necesita mucha o poca agua?) y el suelo (¿tiene suficiente tierra?). Pues con los bosques es exactamente igual, pero a gran escala.</p>
+
+                <h4>🌡️ El Clima: El Gran Director de Orquesta</h4>
+                <p>El clima es el factor más importante. Una planta puede aguantar un suelo pobre, pero si el clima no es adecuado, no sobrevivirá. Los elementos clave son:</p>
+                
+                <table class="data-table">
+                    <tr>
+                        <th>Factor Climático</th>
+                        <th>Cómo Afecta a las Plantas</th>
+                        <th>Ejemplo en La Canal</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Temperatura</strong></td>
+                        <td>Limita qué especies pueden sobrevivir. Cada planta tiene un rango de temperatura óptimo.</td>
+                        <td>En La Canal, temperaturas medias de 13-14°C permiten pinos y carrascas, pero no hayas (necesitan más frío).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Precipitación</strong></td>
+                        <td>Determina la disponibilidad de agua. Las plantas mediterráneas están adaptadas a sequía estival.</td>
+                        <td>450-550 mm/año en La Canal. Suficiente para pinos y carrascas, insuficiente para robles.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Período de sequía</strong></td>
+                        <td>Meses en que la evaporación supera la precipitación. Las plantas deben resistir.</td>
+                        <td>Julio, agosto y septiembre son meses secos. Las plantas necesitan adaptaciones (hojas duras, raíces profundas).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heladas</strong></td>
+                        <td>Pueden dañar o matar plantas no adaptadas.</td>
+                        <td>En La Canal hay heladas invernales moderadas. Las especies locales están adaptadas.</td>
+                    </tr>
+                </table>
+
+                <h4>⛰️ El Relieve: Modificando el Clima Local</h4>
+                <p>Si el clima es el director de orquesta, el relieve es el ajustador fino. Dos sitios a 10 km de distancia pueden tener vegetación muy diferente por el relieve:</p>
+
+                <ul>
+                    <li><strong>Altitud:</strong> La temperatura baja 0,6°C cada 100 metros de altitud. Por eso en las cumbres del Caroig (1.126 m) hace más frío que en Anna (300 m).</li>
+                    <li><strong>Orientación:</strong> Las <strong>solanas</strong> (orientadas al sur) reciben más sol, son más cálidas y secas. Las <strong>umbrías</strong> (orientadas al norte) son más frescas y húmedas.</li>
+                    <li><strong>Pendiente:</strong> En pendientes fuertes el agua escurre rápido y el suelo es poco profundo. En zonas llanas el agua se infiltra y el suelo es más profundo.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>🔍 Observa esto en La Canal:</strong>
+                    <p>Sube al Macizo del Caroig y fíjate: en las solanas (sur) verás pinos carrascos puros, muy espaciados. En las umbrías (norte) encontrarás carrascas mezcladas con pinos, mucho más denso. Mismo clima general, pero microclima diferente por la orientación.</p>
+                </div>
+
+                <h4>🪨 El Suelo: La Base Material</h4>
+                <p>El suelo es donde las raíces se anclan y de donde las plantas extraen nutrientes y agua. Características clave:</p>
+
+                <ul>
+                    <li><strong>Profundidad:</strong> Suelos profundos permiten árboles grandes. Suelos someros (poco profundos) solo admiten arbustos.</li>
+                    <li><strong>Textura:</strong> Suelos arcillosos retienen mucha agua. Suelos arenosos drenan rápido. Los mejores son los <strong>francos</strong> (mezcla equilibrada).</li>
+                    <li><strong>pH:</strong> La mayoría de plantas prefieren pH neutro (6-7). En La Canal tenemos suelos calizos (pH alto, 7-8), lo que favorece especies calcícolas como la carrasca.</li>
+                    <li><strong>Materia orgánica:</strong> Restos de plantas descompuestas. Suelos ricos en materia orgánica son más fértiles.</li>
+                </ul>
+
+                <div class="highlight-box info">
+                    <strong>🎯 Interacción de los tres factores en La Canal:</strong>
+                    <p><strong>Clima mediterráneo seco</strong> + <strong>relieve montañoso con solanas/umbrías</strong> + <strong>suelos calizos poco profundos</strong> = <strong>Dominio del pino carrasco en solanas y carrasca en umbrías</strong></p>
+                    <p>Como técnicos forestales, debéis entender esta ecuación. No podéis cambiar el clima ni el relieve, pero podéis mejorar el suelo y elegir las especies adecuadas a las condiciones existentes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 3: VEGETACIÓN ESPAÑA -->
+        <div id="espana-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🇪🇸 Módulo 3: Vegetación de España</h2>
+                <p>Los tres grandes ambientes biogeográficos</p>
+            </div>
+
+            <div class="content-box">
+                <h3>España: Un Mosaico de Vegetación</h3>
+                <p>España es uno de los países con mayor diversidad vegetal de Europa. ¿La razón? Tenemos tres ambientes biogeográficos completamente diferentes. Es como tener tres países en uno desde el punto de vista botánico.</p>
+
+                <h4>🌧️ Ambiente Eurosiberiano: La España Verde</h4>
+                <p>Si alguna vez habéis visitado Asturias, Cantabria o el País Vasco, habréis visto ese verde intenso que no existe en Valencia. Ese es el <strong>ambiente Eurosiberiano</strong>.</p>
+
+                <div class="highlight-box">
+                    <strong>Clima Oceánico:</strong>
+                    <ul>
+                        <li>Precipitación abundante (>800 mm/año), repartida todo el año</li>
+                        <li>Temperaturas suaves (14-16°C de media anual)</li>
+                        <li>Amplitud térmica baja (inviernos suaves, veranos frescos)</li>
+                        <li><strong>Sin sequía estival</strong> (esta es la clave)</li>
+                    </ul>
+                </div>
+
+                <p><strong>Bosques característicos:</strong></p>
+                <ul>
+                    <li><strong>Hayedos</strong> (<em>Fagus sylvatica</em>): Bosques majestuosos, árboles de 30-40 m, hojas caducas que en otoño se vuelven marrones</li>
+                    <li><strong>Robledales</strong> (<em>Quercus robur</em>, <em>Q. petraea</em>): Robles caducifolios, madera de gran calidad</li>
+                    <li><strong>Abedulares</strong> (<em>Betula alba</em>): Árboles de corteza blanca, ocupan zonas más altas y pobres</li>
+                    <li><strong>Castañares</strong> (<em>Castanea sativa</em>): Introducido por los romanos, muy extendido</li>
+                </ul>
+
+                <h4>🌞 Ambiente Mediterráneo: Nuestra Casa</h4>
+                <p>Este es nuestro ambiente. Abarca la mayor parte de España (centro, sur, este, valle del Ebro, Baleares). Lo conocemos bien porque vivimos en él.</p>
+
+                <div class="highlight-box info">
+                    <strong>Clima Mediterráneo:</strong>
+                    <ul>
+                        <li>Precipitación moderada (300-800 mm/año)</li>
+                        <li>Temperaturas cálidas (13-18°C de media anual)</li>
+                        <li>Amplitud térmica alta (inviernos fríos, veranos muy cálidos)</li>
+                        <li><strong>Sequía estival marcada</strong> (2-5 meses secos)</li>
+                    </ul>
+                </div>
+
+                <p><strong>Bosques característicos:</strong></p>
+                <ul>
+                    <li><strong>Encinares</strong> (<em>Quercus ilex</em>): El bosque mediterráneo por excelencia. Perennifolio, hojas duras</li>
+                    <li><strong>Alcornocales</strong> (<em>Quercus suber</em>): Producen corcho, en suelos silíceos</li>
+                    <li><strong>Pinares</strong> (<em>Pinus halepensis</em>, <em>P. pinaster</em>, <em>P. pinea</em>): Adaptados a suelos pobres y sequía</li>
+                    <li><strong>Quejigares</strong> (<em>Quercus faginea</em>): Zonas de transición, hojas marcescentes</li>
+                </ul>
+
+                <h4>🌴 Ambiente Macaronésico: Las Islas Afortunadas</h4>
+                <p>Las Islas Canarias tienen un clima único en España: <strong>subtropical oceánico</strong>. No hace ni mucho frío ni mucho calor, y la humedad viene de los vientos alisios.</p>
+
+                <p><strong>Formaciones únicas:</strong></p>
+                <ul>
+                    <li><strong>Laurisilva</strong>: Bosque de laureles, superviviente de la Era Terciaria, siempreverde, muy húmedo</li>
+                    <li><strong>Pinar canario</strong> (<em>Pinus canariensis</em>): Pino único, corteza muy gruesa, resiste incendios</li>
+                    <li><strong>Sabinar</strong> (<em>Juniperus phoenicea</em>): Zonas más secas y ventosas</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>💡 ¿Por qué es importante saber esto?</strong>
+                    <p>Como técnicos forestales, no solo trabajaréis en La Canal. Podéis acabar gestionando montes en Galicia, León o Teruel. Cada zona tiene sus especies, sus problemáticas y sus soluciones. Un encinar no se gestiona como un hayedo. Un pinar mediterráneo no se parece en nada a un pinar canario.</p>
+                    <p>Entender estos tres ambientes os da una <strong>visión global</strong> de la diversidad forestal española y os prepara para trabajar en cualquier región.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 4: MEDITERRÁNEO -->
+        <div id="mediterraneo-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🌞 Módulo 4: Ambiente Mediterráneo en Profundidad</h2>
+                <p>Nuestro clima, nuestras plantas, nuestras adaptaciones</p>
+            </div>
+
+            <div class="content-box">
+                <h3>El Clima Mediterráneo: Vivir con Sed</h3>
+                <p>Salid fuera un 15 de agosto a las 3 de la tarde. ¿Qué sentís? Calor intenso, aire seco, sol abrasador. Ahora imaginad ser una planta que no se puede mover, que no puede buscar sombra ni beber agua cuando tiene sed. Así es la vida de las plantas mediterráneas durante el verano.</p>
+
+                <p>El clima mediterráneo se define por una característica clave: <strong>sequía estival</strong>. Esto significa que justo cuando más calor hace (y más agua necesitarían las plantas), es cuando menos llueve. Es un desafío evolutivo brutal.</p>
+
+                <h4>Datos del Clima Mediterráneo en La Canal</h4>
+                <table class="data-table">
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Valor</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td>Precipitación anual</td>
+                        <td>450-550 mm</td>
+                        <td>Moderada-baja. Suficiente para árboles, pero con estrés hídrico estival.</td>
+                    </tr>
+                    <tr>
+                        <td>Temperatura media anual</td>
+                        <td>13-14°C</td>
+                        <td>Templada. Permite crecimiento buena parte del año.</td>
+                    </tr>
+                    <tr>
+                        <td>Meses secos</td>
+                        <td>3 (julio-septiembre)</td>
+                        <td>Período crítico donde P < 2T. Las plantas sufren estrés hídrico.</td>
+                    </tr>
+                    <tr>
+                        <td>Heladas</td>
+                        <td>20-30 días/año</td>
+                        <td>Moderadas. Las especies deben ser resistentes al frío invernal.</td>
+                    </tr>
+                </table>
+
+                <h4>🛡️ Adaptaciones de las Plantas Mediterráneas</h4>
+                <p>Para sobrevivir en este clima, las plantas mediterráneas han desarrollado <strong>superpoderes evolutivos</strong>. No son superpoderes de ciencia ficción, sino adaptaciones reales que podéis observar:</p>
+
+                <div class="species-grid">
+                    <div class="species-card">
+                        <h4>🍃 Esclerofilia</h4>
+                        <p>Hojas duras, coriáceas, como de cuero. La carrasca es el ejemplo perfecto. Hojas gruesas con cutícula cerosa que evita la pérdida de agua.</p>
+                        <p><strong>Ventaja:</strong> Pierden menos agua por transpiración</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>🌿 Hojas Pequeñas</h4>
+                        <p>El romero, el tomillo, el espliego tienen hojas diminutas. Menos superficie = menos evaporación.</p>
+                        <p><strong>Ventaja:</strong> Menos agua perdida al ambiente</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>🌲 Perennifolias</h4>
+                        <p>Mantienen las hojas todo el año (carrascas, pinos, lentisco). No desperdician energía produciendo hojas nuevas cada primavera.</p>
+                        <p><strong>Ventaja:</strong> Aprovechan cualquier momento favorable para hacer fotosíntesis</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>🪵 Raíces Profundas</h4>
+                        <p>Los pinos y carrascas tienen sistemas radicales que alcanzan 4-6 metros de profundidad, buscando agua en capas profundas del suelo.</p>
+                        <p><strong>Ventaja:</strong> Acceso a agua cuando la superficie está seca</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>✨ Ceras y Pelos</h4>
+                        <p>Muchas plantas tienen pelos blanquecinos (jara, espliego) o ceras en las hojas que reflejan la luz solar.</p>
+                        <p><strong>Ventaja:</strong> Menos absorción de calor, menos evaporación</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>🌸 Floración Primaveral</h4>
+                        <p>La mayoría de plantas mediterráneas florecen en primavera (abril-mayo), cuando hay agua disponible.</p>
+                        <p><strong>Ventaja:</strong> Aseguran la reproducción antes de la sequía</p>
+                    </div>
+                </div>
+
+                <h4>🌲 Principales Bosques Mediterráneos de La Canal</h4>
+                
+                <h5>1. Pinares de Pinus halepensis (Pino Carrasco)</h5>
+                <p>Es <strong>el bosque dominante</strong> de La Canal. Lo veis por todas partes, especialmente en solanas.</p>
+                <ul>
+                    <li><strong>Hábitat:</strong> Suelos pobres, calizos, pedregosos. Solanas cálidas.</li>
+                    <li><strong>Características:</strong> Árbol de 10-25 m, corteza grisácea, acículas cortas (6-12 cm) en fascículos de 2.</li>
+                    <li><strong>Ecología:</strong> Muy resistente a sequía, colonizador de terrenos degradados, pionero tras incendios.</li>
+                    <li><strong>Valor forestal:</strong> Madera de calidad media, leña, producción de resina (históricamente).</li>
+                </ul>
+
+                <div class="highlight-box info">
+                    <strong>Curiosidad del pino carrasco:</strong>
+                    <p>Sus piñas se abren con el calor del fuego, liberando las semillas tras un incendio. Esto se llama <strong>serotinia</strong> y es una adaptación al régimen de incendios mediterráneo. Tras un fuego, los pinos recolonizan rápidamente la zona.</p>
+                </div>
+
+                <h5>2. Carrascales de Quercus ilex (Carrasca)</h5>
+                <p>El bosque mediterráneo "de libro". Históricamente cubría zonas más amplias, pero la actividad humana lo redujo.</p>
+                <ul>
+                    <li><strong>Hábitat:</strong> Umbrías, suelos más profundos, zonas con algo más de humedad.</li>
+                    <li><strong>Características:</strong> Árbol de 8-20 m, hoja perenne dura, verde oscura por el haz, grisácea por el envés.</li>
+                    <li><strong>Ecología:</strong> Crece lentamente, muy longeva (300-500 años), produce bellotas (alimento para fauna).</li>
+                    <li><strong>Valor forestal:</strong> Leña de alta calidad, carbón vegetal, bellotas para ganadería extensiva.</li>
+                </ul>
+
+                <h5>3. Matorral Mediterráneo: Las Etapas de Degradación</h5>
+                <p>Cuando el bosque se degrada (por tala, fuego, pastoreo excesivo), aparecen matorrales. No son "malas hierbas", son etapas de la sucesión ecológica.</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Tipo de Matorral</th>
+                        <th>Especies Principales</th>
+                        <th>Altura</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Matorral alto</strong></td>
+                        <td>Lentisco, Coscoja</td>
+                        <td>3-5 m</td>
+                        <td>Bosque degradado, pero con posibilidad de recuperación</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Matorral medio</strong></td>
+                        <td>Romero, Aliaga, Enebro</td>
+                        <td>1-3 m</td>
+                        <td>Degradación moderada-alta</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Matorral bajo</strong></td>
+                        <td>Tomillo, Espliego</td>
+                        <td>0.5-1 m</td>
+                        <td>Degradación fuerte, suelo pobre</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Herbazal</strong></td>
+                        <td>Esparto, Albardín</td>
+                        <td><0.5 m</td>
+                        <td>Máxima degradación, riesgo de erosión</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <strong>🔍 Ejercicio práctico:</strong>
+                    <p>La próxima vez que subáis al Caroig o a cualquier monte de La Canal, fijaos en la vegetación. Identificad:</p>
+                    <ul>
+                        <li>¿Hay bosque maduro? (pinos altos, carrascas grandes)</li>
+                        <li>¿Hay bosque joven? (pinos finos, mucha densidad)</li>
+                        <li>¿Hay matorrales? ¿De qué tipo? (alto, medio, bajo)</li>
+                        <li>¿Veis señales de perturbación? (tocones, restos de fuego, erosión)</li>
+                    </ul>
+                    <p>Esto os dará una idea del <strong>estado de conservación</strong> del monte y de las <strong>actuaciones de gestión</strong> que podríais proponer.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 5: EUROSIBERIANO -->
+        <div id="eurosiberiano-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🌳 Módulo 5: Ambiente Eurosiberiano</h2>
+                <p>Los bosques del norte: otra realidad forestal</p>
+            </div>
+
+            <div class="content-box">
+                <h3>Un Mundo Completamente Diferente</h3>
+                <p>Si como técnicos forestales os toca trabajar en el norte de España, vais a experimentar un cambio radical. No es simplemente que haga más frío o llueva más. Es que la <strong>filosofía de la gestión forestal</strong> es completamente diferente.</p>
+
+                <p>En La Canal gestionamos montes donde la limitación es el <strong>agua</strong>. En el norte, la limitación es la <strong>luz</strong> (bosques muy densos) y el <strong>crecimiento lento</strong> en zonas frías.</p>
+
+                <h4>Clima Oceánico: La Ausencia de Sed</h4>
+                <div class="highlight-box">
+                    <strong>Comparativa rápida:</strong>
+                    <table class="data-table">
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>La Canal (Mediterráneo)</th>
+                            <th>Asturias (Eurosiberiano)</th>
+                        </tr>
+                        <tr>
+                            <td>Precipitación anual</td>
+                            <td>450-550 mm</td>
+                            <td>1.200-1.500 mm</td>
+                        </tr>
+                        <tr>
+                            <td>Meses secos</td>
+                            <td>3 (julio-septiembre)</td>
+                            <td>0 (llueve todo el año)</td>
+                        </tr>
+                        <tr>
+                            <td>Temperatura media</td>
+                            <td>13-14°C</td>
+                            <td>13-15°C (similar!)</td>
+                        </tr>
+                        <tr>
+                            <td>Amplitud térmica</td>
+                            <td>20°C (veranos muy cálidos)</td>
+                            <td>10°C (veranos frescos)</td>
+                        </tr>
+                        <tr>
+                            <td>Humedad relativa</td>
+                            <td>60-70%</td>
+                            <td>80-90%</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p>Fijaos en un detalle importante: la <strong>temperatura media anual</strong> es casi igual (13-15°C). La gran diferencia no es tanto el frío como la <strong>disponibilidad de agua</strong> y la <strong>ausencia de sequía estival</strong>.</p>
+
+                <h4>🌲 Bosques Eurosiberianos Principales</h4>
+
+                <h5>1. Hayedos (Fagus sylvatica)</h5>
+                <p>El bosque más majestuoso de España. Si no habéis visto un hayedo en otoño, os estáis perdiendo uno de los espectáculos naturales más bonitos.</p>
+                <ul>
+                    <li><strong>Altura:</strong> 30-40 m (¡el doble que nuestros pinos!)</li>
+                    <li><strong>Hoja:</strong> Caduca, ovalada, borde ondulado. Verde brillante en primavera, dorada en otoño.</li>
+                    <li><strong>Hábitat:</strong> Suelos profundos, frescos. Umbrías de montaña (800-1.600 m).</li>
+                    <li><strong>Ecología:</strong> Produce gran sombra, poco sotobosque. Hojarasca abundante. Produce hayucos (frutos) cada 3-5 años.</li>
+                    <li><strong>Madera:</strong> Excelente calidad, muy apreciada para muebles y parqués.</li>
+                </ul>
+
+                <div class="highlight-box info">
+                    <strong>¿Por qué no hay hayas en La Canal?</strong>
+                    <p>Las hayas necesitan dos cosas que aquí no tenemos: <strong>humedad constante</strong> (>800 mm/año) y <strong>veranos frescos</strong>. En La Canal, el haya moriría de sed en julio-agosto. Además, no tolera bien suelos calizos (prefiere suelos silíceos).</p>
+                </div>
+
+                <h5>2. Robledales (Quercus robur, Q. petraea)</h5>
+                <p>Los robles son árboles nobles, con historia. Muchos robledales tienen árboles centenarios.</p>
+                <ul>
+                    <li><strong>Altura:</strong> 20-35 m</li>
+                    <li><strong>Hoja:</strong> Caduca, lobulada. <em>Q. robur</em> tiene hojas con aurículas en la base (orejas).</li>
+                    <li><strong>Hábitat:</strong> Zonas más bajas que hayedos (200-1.000 m), valles y fondos húmedos.</li>
+                    <li><strong>Ecología:</strong> Crecimiento lento, muy longevo (300-500 años). Produce bellotas grandes.</li>
+                    <li><strong>Madera:</strong> La mejor de España. Dura, resistente, usada en construcción naval, tonelería (barricas de vino), muebles de lujo.</li>
+                </ul>
+
+                <h5>3. Abedulares (Betula alba)</h5>
+                <p>Los abedules son los árboles más bonitos del norte, con su corteza blanca característica.</p>
+                <ul>
+                    <li><strong>Altura:</strong> 15-25 m</li>
+                    <li><strong>Corteza:</strong> Blanca, que se desprende en láminas</li>
+                    <li><strong>Hábitat:</strong> Suelos pobres, zonas altas, áreas degradadas. Es pionero (coloniza zonas tras incendios).</li>
+                    <li><strong>Ecología:</strong> Crecimiento rápido, vida corta (100-150 años). Hojas pequeñas que se descomponen rápido.</li>
+                </ul>
+
+                <h5>4. Castañares (Castanea sativa)</h5>
+                <p>Técnicamente no es autóctono (lo trajeron los romanos), pero lleva 2.000 años aquí y se considera naturalizado.</p>
+                <ul>
+                    <li><strong>Altura:</strong> 20-30 m</li>
+                    <li><strong>Hoja:</strong> Grande, lanceolada, dientes muy marcados</li>
+                    <li><strong>Fruto:</strong> Castañas (comestibles), importante fuente de alimento históricamente</li>
+                    <li><strong>Madera:</strong> Resistente a la humedad, usada en carpintería exterior</li>
+                </ul>
+
+                <h4>Diferencias de Gestión Forestal</h4>
+                <p>Como técnicos, debéis entender que gestionar un monte mediterráneo no es igual que gestionar uno eurosiberiano:</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Mediterráneo (La Canal)</th>
+                        <th>Eurosiberiano (Norte)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Principal amenaza</strong></td>
+                        <td>Incendios forestales (vegetación seca en verano)</td>
+                        <td>Plagas y enfermedades (humedad favorece hongos)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Objetivo de gestión</strong></td>
+                        <td>Protección (prevención de incendios, control de erosión)</td>
+                        <td>Producción de madera (alta calidad, buenos crecimientos)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Densidad de bosque</strong></td>
+                        <td>Baja-media (árboles espaciados)</td>
+                        <td>Alta (bosques muy densos)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Clareos</strong></td>
+                        <td>Obligatorios para prevenir incendios</td>
+                        <td>Obligatorios para mejorar calidad de madera</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Regeneración</strong></td>
+                        <td>Difícil (sequía limita establecimiento)</td>
+                        <td>Fácil (germinación garantizada con humedad)</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <strong>💡 Reflexión final:</strong>
+                    <p>Como futuros profesionales, es esencial que entendáis que <strong>no existe una única forma de gestión forestal</strong>. Cada territorio tiene sus particularidades, sus especies, sus amenazas y sus oportunidades.</p>
+                    <p>Un buen técnico forestal debe ser <strong>adaptable</strong>. Lo que funciona en La Canal puede ser un desastre en Galicia, y viceversa. Por eso estudiamos esta diversidad: para estar preparados para trabajar en cualquier lugar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 6: LA CANAL -->
+        <div id="canal-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🔍 Módulo 6: La Canal de Navarrés en la Práctica</h2>
+                <p>Nuestras especies, nuestra gestión, nuestro territorio</p>
+            </div>
+
+            <div class="content-box">
+                <h3>Conocer Nuestro Entorno</h3>
+                <p>Hasta ahora hemos hablado de teoría, de regiones biogeográficas, de ambientes... pero vamos a lo concreto: <strong>¿qué especies tenemos en La Canal? ¿Cómo las identificamos? ¿Cómo las gestionamos?</strong></p>
+
+                <p>Este módulo es el más práctico de todos. Lo que aprendáis aquí lo usaréis en vuestras salidas de campo, en vuestras prácticas y, eventualmente, en vuestro trabajo como técnicos forestales.</p>
+
+                <h4>🌲 Especies Forestales Principales de La Canal</h4>
+
+                <div class="species-grid">
+                    <div class="species-card">
+                        <h4>Pinus halepensis</h4>
+                        <p class="latin-name">Pino carrasco / Pi blanc</p>
+                        <p><strong>Distribución:</strong> Dominante en solanas y zonas cálidas (200-1.000 m)</p>
+                        <p><strong>Identificación:</strong> Acículas cortas (6-12 cm), 2 por fascículo, corteza grisácea, copa irregular</p>
+                        <p><strong>Ecología:</strong> Muy resistente a sequía, colonizador, piñas serotinas (se abren con fuego)</p>
+                        <p><strong>Uso forestal:</strong> Madera, leña, protección de suelos</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>Quercus ilex</h4>
+                        <p class="latin-name">Carrasca / Alzina</p>
+                        <p><strong>Distribución:</strong> Umbrías, suelos profundos (600-1.200 m)</p>
+                        <p><strong>Identificación:</strong> Hoja perenne coriácea, verde oscuro por haz, grisácea por envés, borde dentado</p>
+                        <p><strong>Ecología:</strong> Crecimiento lento, muy longeva, produce bellotas</p>
+                        <p><strong>Uso forestal:</strong> Leña de alta calidad, carbón, bellotas para ganadería</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>Quercus coccifera</h4>
+                        <p class="latin-name">Coscoja / Coscoll</p>
+                        <p><strong>Distribución:</strong> Matorral de sustitución, suelos pobres</p>
+                        <p><strong>Identificación:</strong> Hoja perenne pequeña, muy pinchosa, arbusto 1-4 m</p>
+                        <p><strong>Ecología:</strong> Etapa de degradación del carrascal, protege suelo</p>
+                        <p><strong>Uso forestal:</strong> Protección de suelo, combustible (leña)</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>Fraxinus angustifolia</h4>
+                        <p class="latin-name">Fresno / Freixe</p>
+                        <p><strong>Distribución:</strong> Riberas, barrancos, fondos de valle húmedos</p>
+                        <p><strong>Identificación:</strong> Hoja caduca compuesta, foliolos lanceolados, corteza grisácea</p>
+                        <p><strong>Ecología:</strong> Necesita humedad edáfica (suelo húmedo), raíces profundas</p>
+                        <p><strong>Uso forestal:</strong> Madera flexible, mangos de herramientas</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>Pistacia lentiscus</h4>
+                        <p class="latin-name">Lentisco / Llentiscle</p>
+                        <p><strong>Distribución:</strong> Matorral mediterráneo, zonas cálidas</p>
+                        <p><strong>Identificación:</strong> Hoja compuesta paripinnada, foliolos coriáceos, olor intenso</p>
+                        <p><strong>Ecología:</strong> Indicador de clima cálido (termomediterráneo)</p>
+                        <p><strong>Uso forestal:</strong> Protección de suelo, ornamental</p>
+                    </div>
+
+                    <div class="species-card">
+                        <h4>Rosmarinus officinalis</h4>
+                        <p class="latin-name">Romero / Romaní</p>
+                        <p><strong>Distribución:</strong> Matorral degradado, suelos calizos pobres</p>
+                        <p><strong>Identificación:</strong> Hojas lineales aromáticas, flores azules, arbusto 0.5-1.5 m</p>
+                        <p><strong>Ecología:</strong> Etapa de degradación avanzada, indicador de suelo pobre</p>
+                        <p><strong>Uso forestal:</strong> Aromática, melífera, medicinal</p>
+                    </div>
+                </div>
+
+                <h4>🔎 Clave de Identificación de Pinos</h4>
+                <p>En La Canal podemos encontrar tres especies de pinos. Aprender a diferenciarlas es esencial:</p>
+
+                <div class="content-box" style="background-color: #f0f8f0;">
+                    <h4>Clave Dicotómica para Pinos de La Canal</h4>
+                    <ol>
+                        <li><strong>Longitud de acículas:</strong>
+                            <ul>
+                                <li>Acículas <strong>cortas</strong> (6-12 cm) → <strong>Pinus halepensis</strong> (DOMINANTE)</li>
+                                <li>Acículas <strong>largas</strong> (>12 cm) → Ir a 2</li>
+                            </ul>
+                        </li>
+                        <li><strong>Color de corteza:</strong>
+                            <ul>
+                                <li>Corteza <strong>rojiza</strong>, escamosa → <strong>Pinus pinaster</strong> (RARO, repoblaciones antiguas)</li>
+                                <li>Corteza <strong>negruzca</strong>, placas → <strong>Pinus nigra</strong> (MUY RARO, zonas altas)</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4>🌳 Inventario Forestal Básico</h4>
+                <p>Como técnicos forestales, una de vuestras tareas principales será realizar <strong>inventarios</strong>. Os explico cómo hacerlo de forma sencilla:</p>
+
+                <div class="highlight-box info">
+                    <strong>Procedimiento para Inventario en Parcela Circular (radio 10 m)</strong>
+                    <ol>
+                        <li><strong>Delimitar parcela:</strong> Clava una estaca en el centro y traza un círculo de 10 m de radio con cuerda. Superficie = 314 m².</li>
+                        <li><strong>Identificar árboles:</strong> Todos los árboles con diámetro >7.5 cm (a 1.30 m de altura) se miden.</li>
+                        <li><strong>Medir diámetro:</strong> Con forcípula o cinta diamétrica, mide el DN (diámetro normal) a 1.30 m del suelo.</li>
+                        <li><strong>Registrar especie:</strong> Anota la especie de cada árbol.</li>
+                        <li><strong>Estimar altura:</strong> Con hipsómetro (o a ojo si tenéis experiencia).</li>
+                        <li><strong>Calcular densidad:</strong> Número de árboles en parcela × (10.000/314) = árboles/hectárea.</li>
+                    </ol>
+                </div>
+
+                <p><strong>Ejemplo práctico:</strong></p>
+                <p>Parcela en solana del Caroig, 800 m altitud:</p>
+                <ul>
+                    <li>Pinos carrascos encontrados: 18</li>
+                    <li>Cálculo: 18 × (10.000/314) = <strong>573 árboles/hectárea</strong></li>
+                    <li>Interpretación: Densidad media-alta. Podría necesitar clareo para prevenir incendios y mejorar crecimiento.</li>
+                </ul>
+
+                <h4>🗺️ Herramientas SIG: Visor Cartográfico GVA</h4>
+                <p>En vuestro trabajo usaréis herramientas de <strong>Sistemas de Información Geográfica (SIG)</strong>. La Generalitat Valenciana pone a vuestra disposición el <strong>Visor Cartográfico GVA</strong>, una herramienta potentísima y gratuita.</p>
+
+                <div class="highlight-box">
+                    <strong>Cómo usar el Visor Cartográfico GVA para estudiar La Canal:</strong>
+                    <ol>
+                        <li>Accede a <strong>https://visor.gva.es/visor/</strong></li>
+                        <li>Busca "La Canal de Navarrés" en el buscador</li>
+                        <li>Activa capas útiles:
+                            <ul>
+                                <li><strong>Ortofoto PNOA:</strong> Imagen satélite de alta resolución</li>
+                                <li><strong>Red Natura 2000:</strong> Espacios protegidos</li>
+                                <li><strong>Montes de Utilidad Pública:</strong> Montes gestionados por la administración</li>
+                                <li><strong>Vegetación:</strong> Mapa de tipos de bosque</li>
+                                <li><strong>Vías pecuarias:</strong> Caminos históricos ganaderos</li>
+                            </ul>
+                        </li>
+                        <li>Usa herramientas de medición: distancias, áreas, coordenadas</li>
+                        <li>Descarga datos para GIS profesional (QGIS, ArcGIS)</li>
+                    </ol>
+                </div>
+
+                <p><strong>Ejercicio práctico con el Visor:</strong></p>
+                <ul>
+                    <li>Localiza el <strong>Macizo del Caroig</strong></li>
+                    <li>Identifica las principales masas de pinar</li>
+                    <li>Localiza el <strong>Parque Natural de Chera-Sot de Chera</strong></li>
+                    <li>Identifica barrancos principales (Los Chorradores, Barranco de la Hoz)</li>
+                    <li>Calcula la superficie forestal de tu municipio</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>🎯 Reflexión final del módulo:</strong>
+                    <p>Conocer vuestro entorno no es solo memorizar nombres de plantas. Es entender <strong>cómo funciona el ecosistema</strong>, qué especies indican qué condiciones, cómo gestionar de forma sostenible, cómo prevenir problemas.</p>
+                    <p>La Canal de Navarrés será vuestro laboratorio durante este curso. Salid al monte, observad, preguntad, tocad las hojas, medid árboles, usad el Visor GVA. La teoría está en los libros, pero el <strong>conocimiento real</strong> está en el campo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 7: SERIES DE VEGETACIÓN -->
+        <div id="series-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>🌲➡️🌿 Módulo 7: Series de Vegetación y Sucesión Ecológica</h2>
+                <p>Cómo cambia el bosque con el tiempo y las perturbaciones</p>
+            </div>
+
+            <div class="content-box">
+                <h3>¿Qué es una Serie de Vegetación?</h3>
+                <p>Imaginad que un incendio arrasa un pinar maduro de La Canal. ¿Qué pasará después? ¿Volverá a ser bosque? ¿Cuándo? ¿Pasará por etapas intermedias?</p>
+                
+                <p>Una <strong>serie de vegetación</strong> es el conjunto de todas las comunidades vegetales que pueden existir en un territorio según el grado de perturbación. Incluye desde el <strong>bosque maduro</strong> (clímax) hasta las etapas más degradadas (matorrales, herbazales).</p>
+
+                <div class="highlight-box">
+                    <strong>Conceptos clave:</strong>
+                    <ul>
+                        <li><strong>Vegetación potencial:</strong> Lo que existiría si no hubiera humanos ni perturbaciones</li>
+                        <li><strong>Comunidad climácica:</strong> Etapa final de la sucesión, en equilibrio con el clima</li>
+                        <li><strong>Etapas seriales:</strong> Comunidades intermedias durante la sucesión</li>
+                        <li><strong>Sucesión ecológica:</strong> Proceso temporal de cambio de comunidades</li>
+                    </ul>
+                </div>
+
+                <h4>Diferencia: Serie vs Sucesión</h4>
+                <p>Es importante no confundir:</p>
+                <ul>
+                    <li><strong>Sucesión ecológica:</strong> Es un <strong>proceso cronológico</strong>, el cambio temporal de vegetación (ej: tras un incendio, primero hierbas → después arbustos → finalmente árboles)</li>
+                    <li><strong>Serie de vegetación:</strong> Es un <strong>concepto espacial</strong>, el conjunto de todas las etapas posibles en un lugar (incluye la climácica y todas las degradadas)</li>
+                </ul>
+
+                <h4>Etapas de una Serie Mediterránea Típica</h4>
+                <p>Os voy a explicar las etapas que veréis en La Canal, con sus características:</p>
+
+                <div class="series-diagram">
+                    <div class="series-stage">
+                        <h5>1. BOSQUE MADURO (Climácica) 🌳🌳🌳</h5>
+                        <p><strong>Edad:</strong> >80 años | <strong>Altura:</strong> 20-25 m</p>
+                        <p>Pinar denso con sotobosque de coscoja, lentisco y romero. Estructura compleja con varios estratos.</p>
+                    </div>
+
+                    <div class="series-stage">
+                        <h5>2. BOSQUE JOVEN 🌲🌲</h5>
+                        <p><strong>Edad:</strong> 40-60 años | <strong>Altura:</strong> 12-18 m</p>
+                        <p>Pinos en fase de crecimiento rápido, muy denso. Sotobosque empobrecido por falta de luz.</p>
+                    </div>
+
+                    <div class="series-stage">
+                        <h5>3. MATORRAL ALTO (Lentiscar) 🌿🌿</h5>
+                        <p><strong>Edad:</strong> 20-40 años | <strong>Altura:</strong> 3-5 m</p>
+                        <p>Dominio de lentisco y coscoja. Pinos jóvenes dispersos comenzando a destacar.</p>
+                    </div>
+
+                    <div class="series-stage">
+                        <h5>4. MATORRAL MEDIO (Coscojar) 🌾</h5>
+                        <p><strong>Edad:</strong> 10-20 años | <strong>Altura:</strong> 1-3 m</p>
+                        <p>Coscoja dominante con romero. Cobertura densa, suelo protegido.</p>
+                    </div>
+
+                    <div class="series-stage">
+                        <h5>5. MATORRAL BAJO (Romeral) 🌱</h5>
+                        <p><strong>Edad:</strong> 5-15 años | <strong>Altura:</strong> 0.5-1 m</p>
+                        <p>Romero y tomillo dominantes. Suelo parcialmente descubierto, riesgo de erosión.</p>
+                    </div>
+
+                    <div class="series-stage">
+                        <h5>6. PASTIZAL/HERBAZAL 🟫</h5>
+                        <p><strong>Edad:</strong> 2-5 años | <strong>Altura:</strong> <0.5 m</p>
+                        <p>Esparto, albardín, hierbas anuales. Máxima degradación, alto riesgo de erosión.</p>
+                    </div>
+                </div>
+
+                <h4>Series Principales en La Canal de Navarrés</h4>
+
+                <h5>📍 SERIE 1: Pinar de Pinus halepensis (Mesomediterráneo seco)</h5>
+                <div class="content-box" style="border-left: 4px solid #4a7c4e;">
+                    <p><strong>Distribución:</strong> Solanas y zonas cálidas de La Canal (200-1.000 m)</p>
+                    <p><strong>Vegetación potencial (climácica):</strong> Pinar maduro de <em>Pinus halepensis</em> con sotobosque de <em>Quercus coccifera</em>, <em>Pistacia lentiscus</em>, <em>Rosmarinus officinalis</em></p>
+                    
+                    <p><strong>Etapas de degradación:</strong></p>
+                    <ol>
+                        <li>Pinar maduro (20+ m)</li>
+                        <li>Pinar joven (12-18 m)</li>
+                        <li>Lentiscar (3-5 m): <em>Pistacia lentiscus</em>, <em>Q. coccifera</em></li>
+                        <li>Coscojar (1-3 m): <em>Q. coccifera</em> dominante</li>
+                        <li>Romeral (0.5-1 m): <em>Rosmarinus officinalis</em>, <em>Thymus vulgaris</em></li>
+                        <li>Espartal (<0.5 m): <em>Stipa tenacissima</em></li>
+                    </ol>
+
+                    <p><strong>Regeneración:</strong> El pino carrasco tiene piñas <strong>serotinas</strong> (se abren con calor del fuego). Tras un incendio, las semillas germinan rápido si hay humedad. La recuperación completa puede tardar 60-80 años.</p>
+                </div>
+
+                <h5>📍 SERIE 2: Carrascal de Quercus ilex (Mesomediterráneo seco)</h5>
+                <div class="content-box" style="border-left: 4px solid #5d4e37;">
+                    <p><strong>Distribución:</strong> Umbrías, suelos profundos calizos (600-1.200 m)</p>
+                    <p><strong>Vegetación potencial (climácica):</strong> Carrascal denso de <em>Quercus ilex</em> con sotobosque de <em>Juniperus oxycedrus</em>, <em>Rhamnus alaternus</em></p>
+                    
+                    <p><strong>Etapas de degradación:</strong></p>
+                    <ol>
+                        <li>Carrascal maduro (15-20 m)</li>
+                        <li>Carrascal joven (8-15 m)</li>
+                        <li>Coscojar (1-4 m): <em>Q. coccifera</em></li>
+                        <li>Romeral-Tomillar (0.5-1 m): <em>Rosmarinus</em>, <em>Thymus</em></li>
+                        <li>Pastizal (<0.5 m)</li>
+                    </ol>
+
+                    <p><strong>Regeneración:</strong> Más lenta que el pinar. La carrasca regenera por <strong>rebrote de cepa</strong> (tras corta o fuego, brotan nuevos tallos de la raíz) y por dispersión de bellotas (por animales). Recuperación completa: 80-100 años.</p>
+                </div>
+
+                <h5>📍 SERIE 3: Fresneda de ribera (Mesomediterráneo seco)</h5>
+                <div class="content-box" style="border-left: 4px solid #2c4a2f;">
+                    <p><strong>Distribución:</strong> Barrancos, fondos de valle con agua (ej: Barranco de Los Chorradores)</p>
+                    <p><strong>Vegetación potencial (climácica):</strong> Bosque de galería de <em>Fraxinus angustifolia</em>, <em>Populus alba</em>, <em>Salix alba</em></p>
+                    
+                    <p><strong>Etapas de degradación:</strong></p>
+                    <ol>
+                        <li>Fresneda (10-15 m)</li>
+                        <li>Sauceda (5-10 m): <em>Salix</em> sp.</li>
+                        <li>Tamarizal (2-5 m): <em>Tamarix</em> sp.</li>
+                        <li>Carrizar (1-2 m): <em>Phragmites australis</em></li>
+                        <li>Herbazal higrófilo (<0.5 m)</li>
+                    </ol>
+
+                    <p><strong>Regeneración:</strong> Rápida si se mantiene la humedad edáfica. Los sauces y fresnos rebrotan fácilmente. Problemática principal: encauzamientos y captaciones de agua que secan el barranco.</p>
+                </div>
+
+                <h4>🔥 Sucesión Post-Incendio</h4>
+                <p>Los incendios son una perturbación natural en el Mediterráneo. Las plantas están adaptadas, pero la <strong>frecuencia</strong> es clave:</p>
+
+                <div class="highlight-box info">
+                    <strong>Cronología de recuperación tras incendio en La Canal:</strong>
+                    <ul>
+                        <li><strong>Año 0 (incendio):</strong> Suelo desnudo, negro, cenizas</li>
+                        <li><strong>Año 1:</strong> Germinación masiva de pinos carrascos. Hierbas anuales</li>
+                        <li><strong>Años 2-5:</strong> Rebrote de coscoja y lentisco. Herbazal denso. Pinos 20-50 cm</li>
+                        <li><strong>Años 5-15:</strong> Matorral bajo-medio. Pinos 1-3 m. Competencia intensa</li>
+                        <li><strong>Años 15-30:</strong> Matorral alto. Pinos 3-8 m. Comienza a formarse bosque joven</li>
+                        <li><strong>Años 30-60:</strong> Bosque joven denso. Pinos 8-15 m. Autoaclareo natural</li>
+                        <li><strong>Años 60-80:</strong> Bosque maduro. Pinos 15-20+ m. Estructura compleja</li>
+                    </ul>
+                </div>
+
+                <p><strong>⚠️ PROBLEMA:</strong> Si hay incendios cada 15-20 años, el bosque no llega a madurar. Se estanca en etapa de matorral-bosque joven. Esto es lo que está pasando en muchas zonas de La Canal.</p>
+
+                <h4>🔍 Aplicación Práctica: Reconocimiento en Campo</h4>
+                <p>Como técnicos forestales, debéis ser capaces de <strong>diagnosticar el estado de una masa forestal</strong>. Os doy una metodología sencilla:</p>
+
+                <div class="highlight-box">
+                    <strong>Metodología de diagnóstico:</strong>
+                    <ol>
+                        <li><strong>Observa la vegetación dominante:</strong>
+                            <ul>
+                                <li>¿Hay árboles? → Bosque (joven o maduro)</li>
+                                <li>¿Solo arbustos altos? → Matorral alto</li>
+                                <li>¿Arbustos bajos? → Matorral medio-bajo</li>
+                                <li>¿Solo hierbas? → Herbazal/pastizal</li>
+                            </ul>
+                        </li>
+                        <li><strong>Estima altura y densidad</strong></li>
+                        <li><strong>Busca evidencias de perturbación:</strong>
+                            <ul>
+                                <li>Tocones → Tala reciente</li>
+                                <li>Árboles quemados → Incendio</li>
+                                <li>Suelo compactado → Pastoreo</li>
+                                <li>Erosión → Degradación severa</li>
+                            </ul>
+                        </li>
+                        <li><strong>Identifica etapa de la serie</strong></li>
+                        <li><strong>Propón actuaciones de gestión</strong></li>
+                    </ol>
+                </div>
+
+                <p><strong>Ejemplo práctico:</strong></p>
+                <p>Vas a una ladera del Caroig y observas:</p>
+                <ul>
+                    <li>Pinos carrascos de 5-8 m de altura</li>
+                    <li>Muy densos (apenas se puede pasar)</li>
+                    <li>Sotobosque casi inexistente</li>
+                    <li>Tocones de árboles antiguos</li>
+                </ul>
+
+                <p><strong>Diagnóstico:</strong> Bosque joven (etapa 2 de la serie), post-tala antigua (~30 años). Densidad excesiva.</p>
+                <p><strong>Propuesta de gestión:</strong> Clareo selectivo (cortar 40-50% de pinos), dejando los mejor conformados. Esto reducirá riesgo de incendio, mejorará crecimiento de los que quedan, y permitirá desarrollo de sotobosque.</p>
+
+                <div class="highlight-box">
+                    <strong>🎯 Para llevar a casa:</strong>
+                    <p>Las series de vegetación no son teoría abstracta. Son una <strong>herramienta de gestión</strong>. Conocer en qué etapa está un bosque os permite:</p>
+                    <ul>
+                        <li>Predecir su evolución futura</li>
+                        <li>Diseñar actuaciones de restauración</li>
+                        <li>Evaluar riesgo de incendio</li>
+                        <li>Planificar aprovechamientos sostenibles</li>
+                        <li>Valorar el estado de conservación</li>
+                    </ul>
+                    <p>En definitiva, entender la <strong>dinámica temporal</strong> del bosque os hace mejores profesionales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 8: PISOS BIOCLIMÁTICOS -->
+        <div id="pisos-section" class="content-section">
+            <button class="back-btn" onclick="showHome()">← Volver al inicio</button>
+            
+            <div class="section-header">
+                <h2>📊 Módulo 8: Pisos Bioclimáticos según Rivas Martínez</h2>
+                <p>Clasificación científica del territorio según clima y vegetación</p>
+            </div>
+
+            <div class="content-box">
+                <h3>¿Qué es un Piso Bioclimático?</h3>
+                <p>Subid desde Anna (300 m) hasta la cima del Caroig (1.126 m). Notaréis que hace más frío arriba, ¿verdad? Y si os fijáis en la vegetación, veréis que cambia: abajo dominan los pinos carrascos y el lentisco, arriba hay más carrascas y matorral más bajo.</p>
+
+                <p>Esto no es casualidad. Estáis atravesando diferentes <strong>pisos bioclimáticos</strong>: franjas altitudinales con temperatura y humedad características que determinan qué vegetación puede vivir.</p>
+
+                <div class="highlight-box">
+                    <strong>¿Por qué es importante conocer los pisos bioclimáticos?</strong>
+                    <ul>
+                        <li>Para <strong>planificar repoblaciones</strong>: cada especie tiene su piso óptimo</li>
+                        <li>Para <strong>evaluar el estado de un bosque</strong>: ¿las especies presentes corresponden al piso?</li>
+                        <li>Para <strong>predecir efectos del cambio climático</strong>: los pisos se desplazan en altitud</li>
+                        <li>Para <strong>diseñar corredores ecológicos</strong> y gestionar espacios protegidos</li>
+                    </ul>
+                </div>
+
+                <h4>El Sistema de Rivas Martínez</h4>
+                <p>Salvador Rivas Martínez (1935-2020) fue un botánico español que desarrolló el sistema de clasificación bioclimática más usado en España. Su sistema se basa en <strong>índices cuantitativos</strong> calculados a partir de datos climáticos.</p>
+
+                <p>Los tres parámetros principales son:</p>
+
+                <h5>1. 🌡️ Índice de Termicidad (It)</h5>
+                <p>Mide la "cantidad de calor" disponible. Es el parámetro más importante para definir pisos.</p>
+                <div class="highlight-box info">
+                    <strong>Fórmula:</strong> It = (T + m + M) × 10
+                    <ul>
+                        <li><strong>T</strong> = Temperatura media anual (°C)</li>
+                        <li><strong>m</strong> = Temperatura media de las mínimas del mes más frío (°C)</li>
+                        <li><strong>M</strong> = Temperatura media de las máximas del mes más frío (°C)</li>
+                    </ul>
+                    <p><strong>Ejemplo para Anna (La Canal):</strong></p>
+                    <ul>
+                        <li>T = 14,5°C</li>
+                        <li>m (enero) = 3,2°C</li>
+                        <li>M (enero) = 11,8°C</li>
+                        <li>It = (14,5 + 3,2 + 11,8) × 10 = <strong>295</strong></li>
+                    </ul>
+                </div>
+
+                <h5>2. 💧 Índice de Ombrotermicidad (Io)</h5>
+                <p>Mide la disponibilidad de agua en relación al calor. Determina el <strong>ombroclima</strong> (grado de humedad).</p>
+                <div class="highlight-box info">
+                    <strong>Fórmula simplificada:</strong> Io = Pp / Tp
+                    <ul>
+                        <li><strong>Pp</strong> = Precipitación anual positiva (mm)</li>
+                        <li><strong>Tp</strong> = Temperatura positiva (suma T medias mensuales >0°C)</li>
+                    </ul>
+                    <p>En La Canal: Io ≈ 2-2.5 (ombroclima <strong>seco</strong>)</p>
+                </div>
+
+                <h5>3. ❄️ Período de Sequía (Ps)</h5>
+                <p>Número de meses donde P < 2T (precipitación mensual menor que el doble de temperatura mensual)</p>
+                <p>En La Canal: <strong>3 meses</strong> (julio, agosto, septiembre)</p>
+
+                <h4>📊 Pisos Bioclimáticos Mediterráneos</h4>
+                <p>En el ambiente mediterráneo (donde está La Canal), Rivas Martínez define estos pisos:</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Piso</th>
+                        <th>It</th>
+                        <th>Altitud (m)</th>
+                        <th>T media (°C)</th>
+                        <th>Vegetación Característica</th>
+                    </tr>
+                    <tr style="background-color: #fff3e0;">
+                        <td><strong>Inframediterráneo</strong></td>
+                        <td>>470</td>
+                        <td>0-200</td>
+                        <td>>19</td>
+                        <td>Palmito (<em>Chamaerops humilis</em>), Algarrobo, Acebuche</td>
+                    </tr>
+                    <tr style="background-color: #ffe0b2;">
+                        <td><strong>Termomediterráneo</strong></td>
+                        <td>350-470</td>
+                        <td>200-600</td>
+                        <td>17-19</td>
+                        <td><em>Pinus halepensis</em>, Lentisco, Palmito (zonas bajas)</td>
+                    </tr>
+                    <tr style="background-color: #c8e6c9;">
+                        <td><strong>Mesomediterráneo</strong></td>
+                        <td>210-350</td>
+                        <td>600-1.200</td>
+                        <td>13-17</td>
+                        <td><em>Quercus ilex</em>, <em>P. halepensis</em>, Coscoja</td>
+                    </tr>
+                    <tr style="background-color: #b3e5fc;">
+                        <td><strong>Supramediterráneo</strong></td>
+                        <td>120-210</td>
+                        <td>1.200-1.600</td>
+                        <td>8-13</td>
+                        <td><em>Q. faginea</em>, <em>Juniperus thurifera</em></td>
+                    </tr>
+                    <tr style="background-color: #e1bee7;">
+                        <td><strong>Oromediterráneo</strong></td>
+                        <td><120</td>
+                        <td>>1.600</td>
+                        <td>4-8</td>
+                        <td>Matorral almohadillado, <em>Pinus sylvestris</em></td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <strong>🗺️ Pisos presentes en La Canal de Navarrés:</strong>
+                    <ul>
+                        <li><strong>Termomediterráneo:</strong> Zonas bajas (Anna, Bolbaite, 200-600 m)</li>
+                        <li><strong>Mesomediterráneo:</strong> Zona media-alta (Macizo del Caroig, 600-1.126 m) ← DOMINANTE</li>
+                    </ul>
+                    <p>El piso <strong>supramediterráneo</strong> está ausente (no llegamos a 1.200 m de altitud). El <strong>oromediterráneo</strong> solo existe en alta montaña (Sierra de Javalambre, Sistema Ibérico).</p>
+                </div>
+
+                <h4>💧 Ombroclimas: El Grado de Humedad</h4>
+                <p>Además de los pisos (basados en temperatura), cada piso se subdivide según la <strong>humedad disponible</strong>:</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Ombroclima</th>
+                        <th>P anual (mm)</th>
+                        <th>Sequía (meses)</th>
+                        <th>Vegetación Indicadora</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Hiperárido</strong></td>
+                        <td><100</td>
+                        <td>>11</td>
+                        <td>Desierto (Cabo de Gata, Tabernas)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Árido</strong></td>
+                        <td>100-200</td>
+                        <td>10-11</td>
+                        <td>Estepa (<em>Stipa</em>), Albaida</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Semiárido</strong></td>
+                        <td>200-350</td>
+                        <td>7-9</td>
+                        <td>Esparto (<em>Stipa tenacissima</em>), Retama</td>
+                    </tr>
+                    <tr style="background-color: #fff9c4;">
+                        <td><strong>Seco</strong></td>
+                        <td>350-600</td>
+                        <td>5-7</td>
+                        <td><em>Pinus halepensis</em>, Carrascal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Subhúmedo</strong></td>
+                        <td>600-1.000</td>
+                        <td>3-5</td>
+                        <td>Encinal (<em>Q. ilex</em> denso), Robledal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Húmedo</strong></td>
+                        <td>1.000-1.600</td>
+                        <td>1-3</td>
+                        <td>Hayedo, Abetal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hiperhúmedo</strong></td>
+                        <td>>1.600</td>
+                        <td><1</td>
+                        <td>Laurisilva (Canarias), Bosques nubosos</td>
+                    </tr>
+                </table>
+
+                <p><strong>La Canal de Navarrés:</strong> Ombroclima <strong>SECO</strong> (450-550 mm/año, 3 meses secos)</p>
+
+                <p><strong>Clasificación completa:</strong> <span style="background-color: #c8e6c9; padding: 4px 8px; border-radius: 4px; font-weight: bold;">Mesomediterráneo seco</span></p>
+
+                <h4>🧮 Calculadora de Pisos Bioclimáticos</h4>
+                <p>Ahora que conocéis la teoría, vamos a la práctica. Os he preparado una calculadora para que podáis calcular el piso bioclimático de cualquier localidad:</p>
+
+                <div class="calculator-box">
+                    <h4>📐 Calculadora de Índice de Termicidad (It)</h4>
+                    <p style="margin-bottom: 20px;">Introduce los datos climáticos y calcula el piso bioclimático:</p>
+                    
+                    <div class="calculator-input">
+                        <label>Temperatura media anual (T) en °C:</label>
+                        <input type="number" id="temp-anual" step="0.1" placeholder="Ej: 14.5">
+                    </div>
+
+                    <div class="calculator-input">
+                        <label>Temperatura media de mínimas del mes más frío (m) en °C:</label>
+                        <input type="number" id="temp-min" step="0.1" placeholder="Ej: 3.2">
+                    </div>
+
+                    <div class="calculator-input">
+                        <label>Temperatura media de máximas del mes más frío (M) en °C:</label>
+                        <input type="number" id="temp-max" step="0.1" placeholder="Ej: 11.8">
+                    </div>
+
+                    <div class="calculator-input">
+                        <label>Precipitación anual (mm):</label>
+                        <input type="number" id="precip" step="1" placeholder="Ej: 500">
+                    </div>
+
+                    <button class="calculate-btn" onclick="calcularPiso()">🔍 Calcular Piso Bioclimático</button>
+
+                    <div id="resultado" class="result-box">
+                        <h4>📊 Resultado:</h4>
+                        <p id="it-value"></p>
+                        <p id="piso-value"></p>
+                        <p id="ombroclima-value"></p>
+                        <p id="clasificacion-completa"></p>
+                        <p id="vegetacion-esperada"></p>
+                    </div>
+                </div>
+
+                <h4>🌳 Especies Bioindicadoras por Piso</h4>
+                <p>En campo, sin datos climáticos, podéis estimar el piso observando las <strong>especies indicadoras</strong>:</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Especie</th>
+                        <th>Piso</th>
+                        <th>Ombroclima</th>
+                        <th>Significado</th>
+                    </tr>
+                    <tr>
+                        <td><em>Chamaerops humilis</em> (Palmito)</td>
+                        <td>Infra-Termo</td>
+                        <td>Semiárido-Seco</td>
+                        <td>Clima muy cálido, escasas heladas</td>
+                    </tr>
+                    <tr>
+                        <td><em>Pistacia lentiscus</em> (Lentisco)</td>
+                        <td>Termo</td>
+                        <td>Seco</td>
+                        <td>Zonas cálidas, heladas suaves</td>
+                    </tr>
+                    <tr>
+                        <td><em>Pinus halepensis</em> (Pino carrasco)</td>
+                        <td>Termo-Meso</td>
+                        <td>Seco</td>
+                        <td>Amplia tolerancia térmica</td>
+                    </tr>
+                    <tr>
+                        <td><em>Quercus ilex</em> (Carrasca)</td>
+                        <td>Meso</td>
+                        <td>Seco-Subhúmedo</td>
+                        <td>Más fresco que termomediterráneo</td>
+                    </tr>
+                    <tr>
+                        <td><em>Quercus faginea</em> (Quejigo)</td>
+                        <td>Meso-Supra</td>
+                        <td>Subhúmedo</td>
+                        <td>Transición, más humedad</td>
+                    </tr>
+                    <tr>
+                        <td><em>Juniperus thurifera</em> (Sabina albar)</td>
+                        <td>Supra</td>
+                        <td>Seco-Subhúmedo</td>
+                        <td>Inviernos fríos, continentalidad</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <strong>🔍 Ejercicio práctico de identificación:</strong>
+                    <p>Sales al campo en La Canal y observas:</p>
+                    <ul>
+                        <li>Altitud: 850 m</li>
+                        <li>Especies presentes: <em>Pinus halepensis</em>, <em>Quercus ilex</em>, <em>Rosmarinus officinalis</em></li>
+                        <li>No hay lentisco ni palmito</li>
+                        <li>Precipitación estimada: 500 mm/año</li>
+                    </ul>
+                    <p><strong>Diagnóstico:</strong></p>
+                    <ul>
+                        <li>Ausencia de lentisco → No termomediterráneo</li>
+                        <li>Presencia de carrasca → Mesomediterráneo</li>
+                        <li>Pino carrasco presente → Seco (no subhúmedo)</li>
+                        <li><strong>Conclusión: Mesomediterráneo seco</strong> ✓</li>
+                    </ul>
+                </div>
+
+                <h4>🎯 Aplicaciones en Gestión Forestal</h4>
+                <p>Conocer el piso bioclimático es esencial para tomar decisiones de gestión:</p>
+
+                <h5>1. Selección de Especies para Repoblación</h5>
+                <table class="data-table">
+                    <tr>
+                        <th>Piso</th>
+                        <th>Especies Recomendadas</th>
+                        <th>Evitar</th>
+                    </tr>
+                    <tr>
+                        <td>Termomediterráneo seco</td>
+                        <td><em>Pinus halepensis</em>, <em>P. pinea</em>, <em>Ceratonia siliqua</em></td>
+                        <td><em>Q. ilex</em> (crece mal), especies de alta montaña</td>
+                    </tr>
+                    <tr>
+                        <td>Mesomediterráneo seco</td>
+                        <td><em>Q. ilex</em>, <em>P. halepensis</em>, <em>P. nigra</em></td>
+                        <td>Especies de clima húmedo (<em>Fagus</em>, <em>Q. robur</em>)</td>
+                    </tr>
+                    <tr>
+                        <td>Supramediterráneo subhúmedo</td>
+                        <td><em>Q. faginea</em>, <em>P. nigra</em>, <em>P. sylvestris</em></td>
+                        <td><em>P. halepensis</em> (fuera de su óptimo), <em>Chamaerops</em></td>
+                    </tr>
+                </table>
+
+                <p><strong>Caso práctico:</strong> Te encargan repoblar 100 hectáreas en la zona de Anna (300 m, termomediterráneo seco). ¿Qué especies eliges?</p>
+                <ul>
+                    <li><strong>Opción A (correcta):</strong> <em>Pinus halepensis</em> en zona principal + <em>Quercus coccifera</em> en zonas más frescas</li>
+                    <li><strong>Opción B (incorrecta):</strong> <em>Quercus ilex</em> → Crecerá mal, sufre estrés hídrico en veranos muy cálidos</li>
+                    <li><strong>Opción C (incorrecta):</strong> <em>Pinus nigra</em> → Fuera de su piso, necesita más frío</li>
+                </ul>
+
+                <h5>2. Evaluación de Estado de Conservación</h5>
+                <p>Si en un mesomediterráneo seco solo hay romerales y tomillares, sabemos que el bosque está <strong>muy degradado</strong> (etapa 5-6 de la serie). Si vemos pinar maduro con sotobosque diverso, está en <strong>buen estado</strong> (etapa 1).</p>
+
+                <h5>3. Predicción de Cambio Climático</h5>
+                <p>Con el calentamiento global, los pisos bioclimáticos se desplazan <strong>hacia arriba</strong> en altitud y <strong>hacia el norte</strong> en latitud. En La Canal:</p>
+                <ul>
+                    <li>El termomediterráneo ganará terreno (expansión hacia arriba)</li>
+                    <li>El mesomediterráneo se desplazará a zonas más altas</li>
+                    <li>Especies como el pino carrasco colonizarán zonas que ahora son de carrasca</li>
+                    <li>La carrasca sufrirá estrés en zonas bajas</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>🎓 Para recordar:</strong>
+                    <p>Los pisos bioclimáticos no son compartimentos estancos. Son un <strong>continuo</strong> con transiciones graduales. En La Canal tenemos principalmente mesomediterráneo seco, pero con zonas de transición termo-meso.</p>
+                    <p>Como técnicos forestales, usar el sistema de Rivas Martínez os da un <strong>lenguaje científico común</strong> para describir el territorio y tomar decisiones fundamentadas. No es memorizar números, es entender <strong>cómo funciona el clima</strong> y cómo determina la vegetación.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>IES La Canal de Navarrés</strong></p>
+        <p>Ciclo Formativo de Grado Superior en Gestión Forestal y del Medio Natural</p>
+        <p>Módulo: Botánica Agronómica | Profesor: Pablo Aparicio Gayá</p>
+        <p style="margin-top: 16px; opacity: 0.8;">📧 Contacto: p.apariciogaya@edu.gva.es</p>
+        <p style="opacity: 0.7;">© 2025-2026 - Material educativo para uso académico</p>
+    </footer>
+
+    <script>
+        // Navegación
+        function showHome() {
+            hideAllSections();
+            document.getElementById('home-section').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showModule(moduleId) {
+            hideAllSections();
+            document.getElementById(moduleId + '-section').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function hideAllSections() {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+        }
+
+        // Calculadora de pisos bioclimáticos
+        function calcularPiso() {
+            const T = parseFloat(document.getElementById('temp-anual').value);
+            const m = parseFloat(document.getElementById('temp-min').value);
+            const M = parseFloat(document.getElementById('temp-max').value);
+            const P = parseFloat(document.getElementById('precip').value);
+
+            if (isNaN(T) || isNaN(m) || isNaN(M) || isNaN(P)) {
+                alert('Por favor, completa todos los campos con valores numéricos.');
+                return;
+            }
+
+            // Calcular It
+            const It = (T + m + M) * 10;
+
+            // Determinar piso
+            let piso = '';
+            let pisoColor = '';
+            if (It > 470) {
+                piso = 'Inframediterráneo';
+                pisoColor = '#fff3e0';
+            } else if (It >= 350) {
+                piso = 'Termomediterráneo';
+                pisoColor = '#ffe0b2';
+            } else if (It >= 210) {
+                piso = 'Mesomediterráneo';
+                pisoColor = '#c8e6c9';
+            } else if (It >= 120) {
+                piso = 'Supramediterráneo';
+                pisoColor = '#b3e5fc';
+            } else {
+                piso = 'Oromediterráneo';
+                pisoColor = '#e1bee7';
+            }
+
+            // Determinar ombroclima
+            let ombroclima = '';
+            if (P < 100) ombroclima = 'Hiperárido';
+            else if (P < 200) ombroclima = 'Árido';
+            else if (P < 350) ombroclima = 'Semiárido';
+            else if (P < 600) ombroclima = 'Seco';
+            else if (P < 1000) ombroclima = 'Subhúmedo';
+            else if (P < 1600) ombroclima = 'Húmedo';
+            else ombroclima = 'Hiperhúmedo';
+
+            // Vegetación esperada
+            let vegetacion = '';
+            if (piso === 'Inframediterráneo') vegetacion = 'Palmito, Algarrobo, Acebuche, Lentisco';
+            else if (piso === 'Termomediterráneo') vegetacion = 'Pino carrasco, Lentisco, Palmito (zonas bajas)';
+            else if (piso === 'Mesomediterráneo') vegetacion = 'Carrasca, Pino carrasco, Coscoja, Romero';
+            else if (piso === 'Supramediterráneo') vegetacion = 'Quejigo, Sabina albar, Enebro, Pino negral';
+            else if (piso === 'Oromediterráneo') vegetacion = 'Pino silvestre, Matorral almohadillado, Enebro rastrero';
+
+            // Mostrar resultados
+            document.getElementById('it-value').innerHTML = `<strong>Índice de Termicidad (It):</strong> ${It.toFixed(1)}`;
+            document.getElementById('piso-value').innerHTML = `<strong>Piso Bioclimático:</strong> <span style="background-color: ${pisoColor}; padding: 4px 12px; border-radius: 4px; font-weight: bold;">${piso}</span>`;
+            document.getElementById('ombroclima-value').innerHTML = `<strong>Ombroclima:</strong> ${ombroclima}`;
+            document.getElementById('clasificacion-completa').innerHTML = `<strong>Clasificación completa:</strong> <span style="background-color: #fff9c4; padding: 4px 12px; border-radius: 4px; font-weight: bold;">${piso} ${ombroclima.toLowerCase()}</span>`;
+            document.getElementById('vegetacion-esperada').innerHTML = `<strong>Vegetación característica esperada:</strong> ${vegetacion}`;
+
+            document.getElementById('resultado').classList.add('show');
+        }
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
